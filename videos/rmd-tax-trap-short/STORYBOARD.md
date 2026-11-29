@@ -1,6 +1,6 @@
 ---
 format: 1080x1920
-duration: 52s
+duration: 52.5s
 message: "Your 401(k) hasn't been taxed yet — RMDs at 73 can trigger a bigger tax bill than you expect, but it's avoidable."
 arc: concept-explainer
 audience: US adults 50-75 preparing for or already in retirement
@@ -15,7 +15,7 @@ music: none
 - beat: curiosity, mild alarm
 - blueprint: kinetic-type-beats
 - scene: Bold type beats build the claim, landing hard on the payoff line
-- duration: 14s
+- duration: 16.5s
 - transition_in: cut
 - status: animated
 - voiceover: "Here's something most retirees don't find out until it's too late: the money in your 401(k) hasn't actually been taxed yet. Once you turn 73, the IRS forces you to start withdrawing it — whether you need it or not. That's called a Required Minimum Distribution."
@@ -31,7 +31,7 @@ Reproduce (kinetic-type-beats): keep the fixed-line, hard-cut word-swap signatur
 Scene 1 (0.0–3.0s): Cream field, faint cobalt hairline grid background (dim ~30%). Centered, ~55% of frame: "Here's something most retirees don't find out..." sets in on a soft rise-and-settle. Nothing else on screen.
 Scene 2 (3.0–6.5s): Hard-cut in-place word-swap to "...until it's too late." — same centered anchor, slightly larger weight (hierarchy via size).
 Scene 3 (6.5–10.0s): Hard-cut swap to "The money in your 401(k) hasn't actually been taxed yet." — "hasn't actually been taxed yet" set in cobalt primary color, rest in near-black text, per-word reveal left to right.
-Scene 4 (10.0–14.0s): Cut to "Once you turn 73, the IRS forces you to start withdrawing it." fixed line for ~1.5s, then hard-cut collapse into the spring-pop payoff card: a cobalt-bordered tinted card center-frame reading "RMDs Start at Age 73" (Required Minimum Distribution named in a small eyebrow tag above it). Card lands and holds still — no continued motion.
+Scene 4 (10.0–16.5s): Cut to "Once you turn 73, the IRS forces you to start withdrawing it." fixed line for ~1.5s, then hard-cut collapse into the spring-pop payoff card: a cobalt-bordered tinted card center-frame reading "RMDs Start at Age 73" (Required Minimum Distribution named in a small eyebrow tag above it). Card lands at ~11.8s and holds still through 16.5s — no continued motion (extended hold to cover the full 15.7s narration track).
 
 ## Frame 2 — The Problem
 

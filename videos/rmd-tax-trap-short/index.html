@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
-    <script src="assets/gsap.min.js"></script>
+    <script src="vendor/gsap.min.js"></script>
     <style>
       * {
         margin: 0;
@@ -37,7 +37,7 @@
       id="root"
       data-composition-id="main"
       data-start="0"
-      data-duration="50"
+      data-duration="52.5"
       data-width="1080"
       data-height="1920"
     >
@@ -47,7 +47,7 @@
         data-composition-id="01-hook"
         data-composition-src="compositions/frames/01-hook.html"
         data-start="0"
-        data-duration="14.5"
+        data-duration="17"
         data-track-index="0"
       ></div>
 
@@ -56,7 +56,7 @@
         class="scene"
         data-composition-id="02-problem"
         data-composition-src="compositions/frames/02-problem.html"
-        data-start="14"
+        data-start="16.5"
         data-duration="14.5"
         data-track-index="1"
       ></div>
@@ -66,7 +66,7 @@
         class="scene"
         data-composition-id="03-solution"
         data-composition-src="compositions/frames/03-solution.html"
-        data-start="28"
+        data-start="30.5"
         data-duration="10.5"
         data-track-index="0"
       ></div>
@@ -76,7 +76,7 @@
         class="scene"
         data-composition-id="04-cta"
         data-composition-src="compositions/frames/04-cta.html"
-        data-start="38"
+        data-start="40.5"
         data-duration="12"
         data-track-index="1"
       ></div>
@@ -88,13 +88,13 @@
       window.__timelines["main"] = gsap.timeline({ paused: true });
       // ── frame transitions (injected by transitions.mjs) ──
       (function () { var tl = window.__timelines["main"];
-        tl.to("#el-01-hook", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 14);
-        tl.fromTo("#el-02-problem", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 14);
-        tl.to("#el-02-problem", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 28);
-        tl.fromTo("#el-03-solution", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 28);
-        tl.to("#el-03-solution", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 38);
-        tl.fromTo("#el-04-cta", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 38);
-        tl.to({}, { duration: 50 }, 0); // full-span anchor — main.duration() == composition total (Studio master duration)
+        tl.to("#el-01-hook", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 16.5);
+        tl.fromTo("#el-02-problem", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 16.5);
+        tl.to("#el-02-problem", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 30.5);
+        tl.fromTo("#el-03-solution", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 30.5);
+        tl.to("#el-03-solution", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 40.5);
+        tl.fromTo("#el-04-cta", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 40.5);
+        tl.to({}, { duration: 52.5 }, 0); // full-span anchor — main.duration() == composition total (Studio master duration)
       })();
     </script>
   </body>
