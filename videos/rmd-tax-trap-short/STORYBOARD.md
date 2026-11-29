@@ -92,20 +92,20 @@ Scene 3 (6.5–10.0s): Sub-line types in beneath the tags: "Done early, this can
 - duration: 12s
 - transition_in: crossfade
 - status: animated
-- voiceover: "Watch the full video for the details — and remember, always talk with a qualified advisor before making changes to your accounts. Follow for more retirement tips every week."
+- voiceover: "Watch the full video for the details — and remember, always talk with a qualified advisor before making changes to your accounts. Subscribe to Retirement Wealth 101 for more retirement tips every week."
 - src: compositions/frames/04-cta.html
 - focal: the "Retirement Wealth 101" wordmark lockup
-- roles: wordmark = foreground subject · cream field with faint hairline grid = background · CTA sub-line + follow chip + disclaimer = supporting (arrive after the lockup)
-- sfx: spring-pop (wordmark assembles), soft-click (follow chip)
+- roles: wordmark = foreground subject · cream field with faint hairline grid = background · CTA sub-line + subscribe chip + disclaimer = supporting (arrive after the lockup)
+- sfx: spring-pop (wordmark assembles), soft-click (subscribe chip)
 
 narrativeRole: Closes on brand identity, directs to the full video, and reinforces the channel's standing educational-only disclosure.
-keyMessage: Watch the full video, talk to a qualified advisor before acting, and follow the channel — this content is educational only.
+keyMessage: Watch the full video, talk to a qualified advisor before acting, and subscribe to the channel — this content is educational only.
 
 Reproduce (logo-assemble-lockup): keep the parts-assemble-to-lockup signature move, extended to a CTA + disclaimer end card.
 Scene 1 (0.0–3.0s): Cream field, faint cobalt hairline grid (dim ~30%). "Retirement Wealth 101" wordmark assembles from letter groups converging to center — spring-bloomed whole, settles as a clean centered lockup, ~45% of frame.
 Scene 2 (3.0–6.5s): Beneath the held lockup, sub-line types in: "Watch the full video for the details."
-Scene 3 (6.5–9.0s): A small follow/subscribe chip pops in beside the lockup (soft-click), paired with the line "Always talk with a qualified advisor before making changes to your accounts."
-Scene 4 (9.0–12.0s): "Follow for more retirement tips every week." settles as the final held line; the disclaimer "Educational only. Not financial, tax, or legal advice." fades in small beneath the lockup and holds for the remainder of the frame (≥3s) — full stillness, no further motion.
+Scene 3 (6.5–9.0s): A small "Subscribe" chip pops in beside the lockup (soft-click), paired with the line "Always talk with a qualified advisor before making changes to your accounts."
+Scene 4 (9.0–12.0s): "Subscribe to Retirement Wealth 101 for more retirement tips every week." settles as the final held line; the disclaimer "Educational only. Not financial, tax, or legal advice." fades in small beneath the lockup and holds for the remainder of the frame (≥3s) — full stillness, no further motion.
 
 ## Video direction
 
