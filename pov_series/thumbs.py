@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+"""Render the three 1280x720 thumbnails: python3 pov_series/thumbs.py [outdir]"""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import skia
+from engine.draw import D, W, H
+from engine.props import PROPS
+from engine.bgs import BGS
+from videos import broke_landlord as L, casino_owner as C, billionaires_assistant as A
+out = sys.argv[1] if len(sys.argv) > 1 else "pov_series/thumbnails"; os.makedirs(out, exist_ok=True)
+
+def thumb(name, bg, items):
+    s = skia.Surface(1280, 720); c = s.getCanvas(); c.scale(1280 / W, 1280 / W); d = D(c); d.seed = 3; d.t = 1.0
+    BGS[bg[0]](d, 1.0, **bg[1])
+    for k, x, y, sc, kw in items:
+        rot = kw.pop("rot", 0); flip = kw.pop("flip", False)
+        with d.at(x, y, sc, rot, sx=-sc if flip else None): PROPS[k](d, 2.0, clock=1.0, mirrored=flip, **kw) if k == "person" else PROPS[k](d, 2.0, **kw)
+    s.makeImageSnapshot().save(f"{out}/{name}.png", skia.kPNG)
+
+thumb("broke_landlord", ("flat", dict(c="#3d6fc4", rays=True)), [
+    ("house", 1390, 1000, 1.45, dict(sad=True)), ("water", 960, 1090, 1, dict(w=2400, h=150)), ("raccoon", 1690, 1010, 1.2, dict(crown=True)),
+    ("person", 620, 1180, 2.0, dict(pose="panic", face="panic", **L.YOU)),
+    ("big", 480, 130, 1, dict(text="BROKE", size=200, fill="#ffd23f", rot=-4)), ("money", 1000, 640, 2.2, dict(text="$86", up=False, rot=7))])
+thumb("casino_owner", ("casino", {}), [
+    ("roulette", 1430, 470, 1.55, {}), ("chipwall", 1400, 1060, 1.5, dict(cols=6, n=10)),
+    ("person", 560, 1200, 2.1, dict(pose="cross", face="sly", **C.YOU)),
+    ("big", 1330, 250, 1, dict(text="THE HOUSE", size=170, fill="#ffd23f", rot=-3)), ("big", 1330, 440, 1, dict(text="ALWAYS WINS?", size=150, rot=-3))])
+thumb("billionaires_assistant", ("cabin", {}), [
+    ("jetseat", 1430, 1080, 2.0, {}), ("lobster", 1470, 690, 1.75, {}),
+    ("person", 560, 1190, 2.0, dict(pose="shrug", face="tired", **A.YOU)),
+    ("big", 1400, 140, 1, dict(text="HIS SEAT", size=190, fill="#ffd23f", rot=-3)), ("big", 420, 170, 1, dict(text="MY SEAT?", size=150, rot=-5))])

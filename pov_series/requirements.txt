@@ -1,0 +1,4 @@
+skia-python
+kokoro-onnx
+soundfile
+numpy

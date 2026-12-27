@@ -1,0 +1,126 @@
+"""POV: Your Life as a Billionaire's Assistant"""
+from engine.core import E, Shot as S, Level
+VOICE, SPEED = "am_michael", 1.08
+META = dict(slug="billionaires_assistant", hud="YOUR BANK BALANCE", music="classy")
+
+YOU = dict(shirt="#5b8fd6", pants="#2b2b46", hair="short", hairc="#6b3f2a", fit="vest", tie="#e5453a")
+PRE = dict(shirt="#2b2b35", pants="#8b8b9a", hair="slick", hairc="#b9b9c9", phase=1.4)
+MAR = dict(shirt="#6b2f6e", fit="dress", hair="bun", hairc="#23232c", glasses=True, phase=2.1)
+MUM = dict(shirt="#8a4fc0", fit="dress", hair="bun", hairc="#e8e8ee", glasses=True, old=True, phase=.5)
+SIS = dict(shirt="#ffffff", fit="dress", hair="long", hairc="#6b3f2a", phase=.7)
+def P(d, x, y=1000, s=1.35, **k): return E("person", x, y, s, **{**d, **k})
+MANS = ("room", dict(wall="#e9dcc6", floor="#a8703f", art=True, win=True)); MANSN = ("room", dict(wall="#7f7494", floor="#5a4350", night=True))
+FLAT = ("room", dict(wall="#c9c3b4", floor="#8a7a66", night=True)); OFF = ("office", dict(rich=True)); JET = "cabin"
+
+SHOTS = [
+ S(("sky", dict(night=True)), "It's four fifty-two in the morning. You're at thirty-eight thousand feet,",
+   [E("jet", 960, 560, 1.7), E("digital", 1560, 860, .9, text="4:52")], hud=1204),
+ S(JET, "holding a live lobster, named Kevin.",
+   [P(YOU, 760, 1010, 1.45, face="tired", pose="hold", holding=("lobster", .62, {})), E("big", 1400, 330, at="named Kevin", text="KEVIN", size=190, fill="#ffd23f", anim="slam", sfx="thud"), E("arrow", 1330, 470, .8, at="named Kevin", rot=140)]),
+ S(JET, "Your boss is asleep. The lobster has its own seat. You don't.",
+   [E("jetseat", 420, 1000, 1.3), P(PRE, 400, 1000, 1.25, pose="sit", face="sleep"), E("jetseat", 1050, 1000, 1.3), E("lobster", 1070, 740, .95, at="The lobster"), P(YOU, 1570, 1010, 1.3, face="tired", at="You don't", anim="none")], pad=.5),
+ S(("flat", dict(c="#2f7f86", rays=True)), "This is your life, as a billionaire's assistant.",
+   [P(YOU, 960, 760, 1.1, pose="panic", face="panic"), E("coffee", 420, 560, 1.4), E("smallphone", 1560, 520, 4), E("big", 960, 130, at=.1, text="POV: YOUR LIFE AS A", size=92, sfx="whoosh"), E("big", 960, 870, at="billionaire's", text="BILLIONAIRE'S\nASSISTANT", size=160, fill="#ffd23f", anim="slam", sfx="thud")], cam="out", pad=1.2),
+
+ Level(1, "The Interview", bg="#6b2f6e"),
+ S(OFF, "You answered an ad that said, personal assistant, must be flexible. The interview lasts four minutes.",
+   [E("paper", 1330, 500, 1.15, title="HIRING", body="Assistant.\nMust be\nflexible.", size=64), P(YOU, 560, face="smile", pose="read"), E("clock", 960, 230, .9, at="four minutes", spin=60)]),
+ S(OFF, "A woman named Margot slides over a contract, thicker than your mattress. It's a nondisclosure agreement.",
+   [E("desk", 960, 1010, 1.5), P(MAR, 1500, 960, 1.35, face="flat", pose="shake", flip=True), P(YOU, 380, 960, face="smile", acts=[("thicker", "stand", "shock")]), E("contract", 960, 500, .85, at="a contract", title="SHHH", n=11, anim="drop", sfx="thud")]),
+ S(("flat", dict(c="#3d2a52", dots=True)), "You can't say who you work for. You can't say where you work. You're not entirely sure you're allowed to say, work.",
+   [P(YOU, 960, 1040, 1.5, face="worried", pose="shrug"), E("bubble", 420, 330, 1.1, at="You can't say who", text="I work for ####", tail=1), E("bubble", 1480, 330, 1.1, at="You can't say where", text="at #######"), E("bubble", 1500, 640, 1.1, at="say, work", text="I ####.")]),
+ S(OFF, "Then she asks one question. It's Sunday. He wants snow. What do you do? You say, how deep? You're hired.",
+   [P(MAR, 1350, face="flat", pose="cross", talk=("It's Sunday", "You say")), P(YOU, 560, face="flat", acts=[("how deep", "hips", "sly"), ("You're hired", "cheer", "grin")]), E("snow", 960, 540, at="He wants", anim="none"), E("bubble", 760, 250, 1.2, at="how deep", text="How deep?", tail=-1), E("stamp", 1330, 330, 1, at="You're hired", text="HIRED", fill="#2e9e5b", anim="slam", sfx="thud")], pad=.5),
+
+ Level(2, "The First Day", bg="#58a6ff"),
+ S(MANS, "His name is Preston Vale. He's worth eleven billion dollars. He made it in software, that reminds other software to update.",
+   [P(PRE, 900, 1010, 1.5, face="flat", pose="hips"), E("money", 1450, 250, .8, at="eleven billion", text="$11,000,000,000", sfx="cash"), E("laptop", 1480, 860, .95, at="He made it", body="UPDATE?\n[later]")]),
+ S(("flat", dict(c="#23304a", dots=True)), "You get three phones. One for him. One for his family. And one, you must never answer.",
+   [E("threephones", 960, 560, 1.35), E("cross", 1405, 560, 1.1, at="never", sfx="thud")], pad=.5),
+ S(MANS, "You learn the rules. His coffee is served at exactly one hundred and forty-two degrees. His socks are never worn twice. And nobody says the word, Tuesday.",
+   [E("coffee", 420, 860, 1.9, at="His coffee", temp="142°F"), E("socks", 960, 720, 1.4, at="His socks"), E("calendar", 1500, 560, 1.6, at="Tuesday", text="###", top="T#######", sfx="thud")]),
+ S(MANS, "You ask why. Margot just shakes her head.",
+   [P(YOU, 620, face="worried", pose="shrug"), P(MAR, 1300, face="sad", pose="cross")], cam="push", pad=.7),
+ S(("bath", {}), "Your salary is ninety-five thousand dollars a year. His shower cost more than that. You know, because you paid the invoice.",
+   [E("shower", 1300, 980, 1.45), P(YOU, 520, face="smile", acts=[("His shower", "stand", "flat")]), E("money", 700, 300, 1, at="ninety-five", out="His shower", text="$95,000"), E("paper", 830, 480, .85, at="You know", title="SHOWER", body="$112,000", size=80)], hud=3950),
+
+ Level(3, "The Sandwich", bg="#e58f3a"),
+ S(MANS, "Week two. He wants the sandwich he had in Lisbon, in two thousand and eleven. He doesn't remember the restaurant. He remembers, a yellow door.",
+   [P(PRE, 480, face="flat", pose="point", talk=("He wants", "He doesn't")), E("sandwich", 1050, 420, 1.3, at="the sandwich"), E("door", 1520, 960, 1.35, c="#ffd23f", at="a yellow", sfx="ding")]),
+ S(FLAT, "You call sixty-three restaurants. You don't speak Portuguese. By restaurant forty, you do.",
+   [P(YOU, 700, face="tired", pose="phone", holding=("smallphone", 1.3, {}), talk=("You call", -.2)), E("tallyn", 1400, 520, 1.3, text="CALLS"), E("bubble", 760, 230, 1.1, at="you do.", text="Tem uma porta\namarela?!", tail=-1)]),
+ S(("outdoor", dict(sky="#a9e2f5", ground="#e0b98a")), "You find the door. You find the man. He's retired. You fly him in. He makes the sandwich.",
+   [E("door", 560, 850, 1.35, c="#ffd23f"), P(dict(shirt="#ffffff", pants="#3a3a46", fit="apron", hair="side", hairc="#d9d9e0", old=True, beard=True), 960, at="You find the man", face="smile", pose="wave"), E("jet", 2400, 330, .8, at="You fly", anim="none", move=("You fly", 1350, 330, 1.2)), E("sandwich", 1450, 760, 1.2, at="He makes", sfx="ding")]),
+ S(MANS, "Preston takes one bite, and nods. Too much bread, he says.",
+   [P(PRE, 760, 1010, 1.5, face="flat", pose="hold", talk=("Too much", "he says")), E("sandwich", 1120, 700, .8, bite=True), E("bubble", 1280, 260, 1.2, at="Too much", text="Too much bread.")], pad=.7),
+ S(("stair", {}), "The sandwich cost nineteen thousand dollars. You eat the rest of it in a stairwell. It's the best thing you've ever tasted.",
+   [P(YOU, 1020, 860, 1.4, pose="sitphone", face="flat", acts=[("It's the best", "sitphone", "cry")], holding=("sandwich", .45, dict(bite=True))), E("money", 480, 420, 1.1, at="nineteen", text="$19,000", up=False, sfx="cash")], cam="push", pad=.6),
+
+ Level(4, "The Access", bg="#d8a13f"),
+ S(("office", dict(rich=True, night=True)), "After six months, something strange happens. People start being nice to you. Senators learn your name. A famous actor sends you flowers.",
+   [P(YOU, 960, face="worried", acts=[("Senators", "shrug", "smile")]), P(dict(shirt="#2d4f8a", pants="#23232c", fit="suit", hair="side", hairc="#e8e8ee"), 380, at="Senators", anim="left", face="grin", pose="shake"), P(dict(shirt="#23232c", pants="#23232c", fit="suit", hair="slick", hairc="#c98f3f", shades=True), 1560, at="A famous", anim="right", face="grin", pose="hold", flip=True), E("plant", 1330, 700, .7, at="flowers")]),
+ S(("flat", dict(c="#f7e3b8", dots=True)), "They don't want you. They want eleven minutes on his calendar. And you, own the calendar.",
+   [E("calendar", 960, 540, 2.3, text="11 min", top="PRESTON"), P(YOU, 400, 1040, at="And you", anim="up", face="sly", pose="point"), E("crownp", 408, 420, 1.1, at="own the", anim="drop", sfx="ding")]),
+ S(("sky", {}), "You fly private. You've slept in castles. You've held a painting worth more than your hometown.",
+   [E("jet", 480, 330, .95), E("castle", 1350, 640, .85, at="You've slept"), P(YOU, 660, 1050, 1.25, at="You've held", face="panic", pose="hold", holding=("painting", .6, {}))]),
+ S(("store", dict(name="CORNER SHOP")), "Then you go home to a studio apartment, and your card gets declined, buying soup.",
+   [P(YOU, 480, face="flat", acts=[("declined", "sad", "shock")]), E("table", 1150, 1010, 1.2, c="#9c6b45"), E("soup", 980, 760, 1.0), E("cardreader", 1400, 590, 1.1, at="your card", sfx="buzz")], hud=2),
+ S(("street", {}), "You're the most powerful broke person in the world.",
+   [P(YOU, 960, 1050, 1.6, face="flat", pose="hips"), E("crownp", 972, 300, 1.3, anim="drop", at="powerful"), E("money", 1500, 480, 1.4, at="broke", text="$2", up=False, sfx="sad")], cam="push", pad=.8),
+
+ Level(5, "The Cost", bg="#3d4a66"),
+ S(("room", dict(wall="#f7c8d0", floor="#a8703f")), "The phone never stops. It rings at your birthday dinner.",
+   [E("table", 1050, 1010, 1.3, c="#9c6b45"), E("cake", 1050, 735, 1.1), P(YOU, 420, face="tired", hat="party", pose="phone", holding=("smallphone", 1.3, {})), E("big", 1450, 330, at="It rings", text="RRRING!", size=150, fill="#ffd23f", rot=8, sfx="ring")]),
+ S(("outdoor", {}), "It rings at your sister's wedding. During the vows. He needs to know, if sharks can smell fear.",
+   [E("arch", 760, 930, 1.35), P(SIS, 640, 980, 1.2, face="smile", acts=[("During", "hips", "angry")]), P(dict(shirt="#23232c", pants="#23232c", fit="suit"), 890, 980, 1.2, face="flat"), P(YOU, 1500, 1020, 1.3, face="worried", pose="phone", holding=("smallphone", 1.3, {})), E("bubble", 1400, 270, .95, at="if sharks", text="can sharks\nsmell fear??", tail=1), E("shark", 1200, 560, .55, at="smell")], sfx=[("It rings", "ring")]),
+ S(FLAT, "You miss the cake. You miss the speeches. Your plant dies. You buy a plastic plant. Somehow, that looks bad too.",
+   [E("plant", 560, 960, 1.6, dead=True, at="Your plant dies", anim="up", sfx="sad"), E("plant", 1300, 960, 1.6, plastic=True, at="a plastic"), E("cake", 960, 560, 1.2, out="You miss the speeches"), E("cross", 960, 500, 1.2, at="the cake", out="You miss the speeches"), P(YOU, 930, 1000, 1.2, at="Somehow", face="tired", pose="shrug")]),
+ S(FLAT, "Your best friend sends a message. Are you alive? You type, can't say. Legally, you can't.",
+   [E("phone", 960, 600, 1.5, title="BEST FRIEND", body="are you alive?\n\n", hand=True, size=44, sfx="buzz", anim="up", at=.1), E("bubble", 1420, 560, 1.2, at="can't say", text="can't say", fill="#b7e4ff")], pad=.7),
+
+ Level(6, "The Lobster", bg="#e5453a"),
+ S(("room", dict(wall="#8fb8c9", floor="#6b4632", night=True)), "Which brings us back to Kevin. Preston was served Kevin, at a dinner in Maine. He looked Kevin in the eyes, and something happened.",
+   [E("table", 1100, 1010, 1.4, c="#ffffff"), P(PRE, 480, face="flat", acts=[("something", "stand", "shock")]), E("lobster", 1100, 600, 1.15, at="Preston was"), E("heart", 800, 330, 1.2, at="something", sfx="ding")]),
+ S(("sky", {}), "He's coming home, Preston said. So now there's a saltwater tank on the jet. There's a marine biologist on call. And there's you, keeping a lobster damp.",
+   [E("jet", 960, 250, .9, out="And there's you"), E("tank", 520, 960, 1.25, at="a saltwater", out="And there's you"), P(dict(shirt="#ffffff", pants="#3a3a46", hair="long", hairc="#c98f3f", glasses=True), 1350, at="a marine", face="flat", pose="read", out="And there's you"), P(YOU, 850, 1040, 1.5, at="And there's you", anim="none", face="tired", pose="hold", holding=("lobster", .62, {})), E("drips", 1090, 330, .5, at="damp", w=300, h=400, sfx="splash")]),
+ S(JET, "Somewhere over Ohio, Preston wakes up. He sits down next to you, in his socks. He's quiet for a while.",
+   [E("jetseat", 620, 1000, 1.3), P(YOU, 640, 1000, 1.25, pose="sit", face="tired"), E("lobster", 820, 720, .6), E("jetseat", 1230, 1000, 1.3), P(PRE, 1700, 1000, 1.25, out="He's quiet", face="tired", move=("He sits", 1250, 1000, 1.8)), P(PRE, 1250, 1000, 1.25, at="He's quiet", anim="none", pose="sit", face="sad")], pad=1.0),
+ S(JET, "Then he says, do you think Kevin likes me? And you realize, he's not really asking about Kevin.",
+   [E("jetseat", 620, 1000, 1.3), P(YOU, 640, 1000, 1.25, pose="sit", face="tired", acts=[("And you realize", "sit", "worried")]), E("lobster", 820, 720, .6), E("jetseat", 1230, 1000, 1.3), P(PRE, 1250, 1000, 1.25, pose="sitsad", face="sad", talk=("do you think", "And you realize")), E("bubble", 1330, 250, at="do you think", text="Do you think\nKevin likes me?")], cam="push", pad=1.1),
+
+ Level(7, "The Third Phone", bg="#8c2f45"),
+ S(MANSN, "That Tuesday, the third phone rings. The one, you must never answer.",
+   [E("phone", 960, 600, 1.5, title="NEVER", body="INCOMING\nCALL", c="#e5453a", ring=True, buttons=True, hand=False, size=54)], sfx=[("rings", "ring"), ("must never", "ring")], cam="shake"),
+ S(MANSN, "It rings for a whole minute. Margot's gone. Preston's standing in the doorway, white as paper.",
+   [E("door", 1400, 900, 1.4, open=True), P(PRE, 1400, 980, 1.25, at="Preston's", face="shock"), P(YOU, 560, face="worried"), E("desk", 900, 1000, .8), E("smallphone", 900, 820, 2, c="#e5453a")]),
+ S(MANSN, "So you do the one thing you were told never to do. You pick up. It's his mother.",
+   [P(YOU, 560, 1000, 1.45, face="worried", acts=[("You pick up", "phone", "shock")]), E("smallphone", 690, 585, 1.9, at="You pick up", c="#e5453a"), P(MUM, 1380, 1000, 1.4, at="his mother", face="smile", pose="phone", holding=("smallphone", 1.3, dict(c="#ffd23f")), sfx="ding")], pad=.7),
+ S(("flat", dict(c="#5a4f7c", dots=True)), "She calls every Tuesday. He hasn't answered in nine years. He missed one call. Then he was ashamed. And then, he was too ashamed to fix it.",
+   [E("calendar", 420, 440, 1.3, text="TUE", top="EVERY"), P(PRE, 1300, 1040, 1.45, pose="sad", face="sad", acts=[("And then", "sad", "cry")]), E("label", 420, 800, 1.2, at="nine years", text="9 years.\n468 calls.", size=66)], cam="push", pad=.6),
+ S(MANSN, "A man with eleven billion dollars, four houses, and a submarine. And nobody on his whole staff was allowed to tell him, to call his mom.",
+   [E("cash", 380, 960, 1.4, n=9), E("house", 860, 960, .62, units=1, at="four houses"), E("submarine", 1300, 860, .95, at="a submarine"), P(MAR, 1700, at="nobody on", face="worried", pose="shrug")]),
+ S(MANSN, "So you hold out the phone. It's for you, you say. And he takes it.",
+   [P(YOU, 600, 1000, 1.45, face="smile", pose="shake", talk=("It's for", "you say")), P(PRE, 1330, 1000, 1.45, face="worried", flip=True, acts=[("And he", "shake", "cry")]), E("smallphone", 860, 620, 2, c="#ffd23f", move=("And he", 1090, 620, .7)), E("bubble", 700, 230, at="It's for", text="It's for you.")], cam="push", pad=1.2),
+
+ Level(8, "The Note", bg="#2e9e5b"),
+ S(MANS, "They talk for three hours. You cancel two prime ministers, and a magazine cover.",
+   [P(PRE, 1300, face="happy", pose="phone", holding=("smallphone", 1.3, {}), talk=(.1, 2)), P(YOU, 480, face="smile", pose="phone", holding=("smallphone", 1.3, {})), E("clock", 900, 330, 1, spin=80), E("label", 890, 560, at="two prime", text="\"No, he's busy.\"", size=64)]),
+ S(OFF, "The next morning, there's an envelope on your desk. You think you're fired. Inside is a check, a month off, and a note, in terrible handwriting.",
+   [E("desk", 1100, 1010, 1.4), E("envelope", 1100, 610, 1.1), P(YOU, 400, face="shock", acts=[("Inside", "stand", "flat")]), E("money", 1100, 270, 1.1, at="a check", text="+$50,000", sfx="cash"), E("label", 1580, 480, at="a month", text="1 month off!", size=64)], hud=50002),
+ S(("flat", dict(c="#c9b48a", dots=True)), "It says, go to your own birthday.",
+   [E("paper", 960, 540, 1.7, body="Go to\nyour own\nbirthday.", size=88, sign="P.V.", rot=-4)], pad=1.0),
+ S(("room", dict(wall="#f7c8d0", floor="#a8703f")), "So you do. You turn off all three phones. You eat the cake.",
+   [E("table", 1050, 1010, 1.3, c="#9c6b45"), E("cake", 1050, 735, 1.1), P(YOU, 460, hat="party", face="smile", acts=[("You eat", "cheer", "grin")]), P(SIS, 1600, hat="party", shirt="#4fbf60", face="grin", pose="cheer"), E("confetti", 960, 540, at="You eat", anim="none", sfx="win")]),
+ S(FLAT, "Your sister makes you watch the whole wedding video. You cry at the vows. You'd never heard them before.",
+   [E("couch", 620, 1000, 1.5), P(YOU, 480, 1000, 1.2, pose="sit", face="smile", acts=[("You cry", "sit", "cry")]), P(SIS, 760, 1000, 1.2, shirt="#4fbf60", pose="sit", face="happy"), E("video", 1450, 520, 1.05, title="THE VOWS"), P(SIS, 1370, 640, .55, face="smile"), P(dict(shirt="#23232c", pants="#23232c", fit="suit"), 1520, 640, .55, face="smile")], cam="push", pad=.8),
+ S(MANS, "A month later, you go back. But now there are rules. And they're yours. No calls after eight. One day a week that belongs to you. You pick Tuesday.",
+   [P(YOU, 480, face="smile", pose="hips", talk=("No calls", "You pick")), P(PRE, 900, face="flat", pose="read"), E("paper", 1470, 470, 1.35, at="But now", title="MY RULES", body="1. No calls\nafter 8\n2. Tuesdays\noff", size=58), E("lobster", 1230, 860, .6)], hud=48200, pad=.6),
+ S(FLAT, "And on your first night back, at four fifty-two in the morning, your phone lights up. You swore you wouldn't look. You look.",
+   [E("sleeper", 800, 960, 1.35, hair="short", hairc="#6b3f2a", out="You swore"), E("sleeper", 800, 960, 1.35, hair="short", hairc="#6b3f2a", at="You swore", anim="none", face="tired"), E("smallphone", 1560, 760, 3, at="your phone", c="#ffd23f", sfx="buzz"), E("digital", 1500, 250, .8, text="4:52")]),
+ S(("flat", dict(c="#ffb02f", rays=True)), "It's a photo. Preston, his mother, and Kevin. All three, in party hats.",
+   [E("photo", 960, 540, 1.6, at=.1, rot=-3, sfx="ding")], pad=1.0),
+ S(FLAT, "You smile, put the phone face down, and go back to sleep.",
+   [E("sleeper", 800, 960, 1.35, hair="short", hairc="#6b3f2a", face="happy", out="and go back"), E("sleeper", 800, 960, 1.35, hair="short", hairc="#6b3f2a", at="and go back", anim="none"), E("plant", 1560, 960, 1.1, plastic=True)], cam="push", pad=1.6),
+ S(("flat", dict(c="#d8a13f", rays=True)), "If you've ever answered a work call on your day off, subscribe. And call your mom. Next up: your life, as a broke landlord.",
+   [E("subscribe", 560, 330, 1.25, at="subscribe"), E("lobster", 560, 760, 1.5, hat="party"), E("nextup", 1380, 560, 1.25, at="Next up", title="BROKE\nLANDLORD", c="#a8503c")], pad=5.0, hud="off"),
+]

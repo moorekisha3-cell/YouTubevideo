@@ -1,0 +1,146 @@
+"""POV: Your Life as a Broke Landlord"""
+from engine.core import E, Shot as S, Level
+VOICE, SPEED = "am_michael", 1.08
+META = dict(slug="broke_landlord", hud="BANK BALANCE", music="lofi")
+
+YOU = dict(shirt="#f4b73f", pants="#3f5f9e", hair="messy", fit="hoodie")
+DALE = dict(shirt="#4a8f6d", pants="#6b4632", hair="long", hairc="#a8503c", phase=1.1)
+GARY = dict(shirt="#9aa3b5", pants="#3a3a46", hair="side", hairc="#d9d9e0", old=True, hat="cap", phase=2.2)
+RICK = dict(shirt="#58a6ff", pants="#2d4f8a", fit="overall", hair="short", hairc="#23232c", beard=True, phase=.6)
+GURU = dict(shirt="#23232c", pants="#23232c", fit="suit", hair="slick", hairc="#c98f3f", shades=True, face="grin")
+def you(x=700, y=990, s=1.3, **k): return E("person", x, y, s, **{**YOU, **k})
+def dale(x=1250, y=990, s=1.3, **k): return E("person", x, y, s, **{**DALE, **k})
+def gary(x=1250, y=990, s=1.3, **k): return E("person", x, y, s, **{**GARY, **k})
+def rick(x=1250, y=990, s=1.3, **k): return E("person", x, y, s, **{**RICK, **k})
+HOME = ("room", dict(wall="#f3d9b1", floor="#b98a57", win=True))
+NIGHT = ("room", dict(wall="#4c5a86", floor="#4a3f52", night=True))
+UP = ("room", dict(wall="#bcd5a0", floor="#a8703f", win=True, stripes=True, x=360))
+
+SHOTS = [
+ S(NIGHT, "It's three fourteen in the morning, and your phone is ringing.",
+   [E("sleeper", 700, 960, 1.35, face="sleep"), E("digital", 1480, 640, 1.0), E("smallphone", 1290, 800, 2.4, at="your phone", c="#ffd23f", sfx="ring"), E("big", 1290, 540, at="ringing", text="RRRING!", size=130, fill="#ffd23f", rot=-6)], hud=86),
+ S(("flat", dict(c="#2a3466", dots=True)), "It's your tenant. There is water coming through the ceiling.",
+   [E("phone", 600, 560, 1.45, title="DALE", body="Hey man\nis the ceiling\nsupposed to\nbe wet?", ring=True, buttons=True, size=38), E("stain", 1400, 170, 1.4, at="There is water"), E("drips", 1400, 210, 1.1, at="There is water", sfx="splash", h=800)]),
+ S(NIGHT, "You own the ceiling. You also own the water. And you have eighty-six dollars.",
+   [E("stain", 960, 120, 1.7), E("drips", 960, 160, 1.2, h=700), you(960, 1000, 1.45, pose="sad", face="tired", acts=[("You also", "shrug", "worried"), ("eighty-six", "sad", "cry")]), E("money", 1430, 560, 1.7, at="eighty-six", text="$86", up=False, sfx="sad", rot=6)], cam="push", pad=.5),
+ S(("outdoor", dict(night=True)), "This is your life, as a broke landlord.",
+   [E("house", 960, 850, 1.05, sad=True), E("big", 960, 190, at=.1, text="POV: YOUR LIFE AS A", size=92, sfx="whoosh"), E("big", 960, 960, at="broke landlord", text="BROKE LANDLORD", size=190, fill="#ffd23f", anim="slam", sfx="thud")], cam="out", pad=1.2),
+
+ Level(1, "The Dream", bg="#58a6ff"),
+ S(("outdoor", dict(road=True, homes=True)), "Eight months earlier. You're twenty-nine, you drive a car with one working window,",
+   [E("car", 420, 985, 1.35, broken=True, c="#c96f4a", move=("You're", 1000, 985, 2.4)), E("arrow", 1180, 560, .8, at="one working", rot=145), E("label", 1330, 430, at="one working", text="works\n(sometimes)")], hud=14300),
+ S(NIGHT, "and you've just watched eleven hours of real estate videos.",
+   [E("couch", 620, 990, 1.4), you(560, 1000, 1.25, pose="sit", face="tired"), E("desk", 1330, 1000, 1), E("laptop", 1330, 805, 1.15, body="VIDEO 47\nof 212"), E("clock", 960, 260, 1.1, h=9, m=0, spin=150)]),
+ S(("outdoor", dict(sky="#ffc98a", ground="#d9c08a")), "A man in a rented Lamborghini tells you that rich people don't work for money. Rich people own doors.",
+   [E("car", 1180, 960, 1.45, lambo=True, c="#ffd23f"), E("person", 560, 1000, 1.35, pose="point", talk=("tells you", -.2), **GURU), E("label", 1420, 520, at="rented", text="RENTED\ndue back 5pm", rot=8), E("door", 1050, 760, .62, at="own doors", anim="drop"), E("door", 1330, 760, .62, at="doors.", anim="drop", c="#58a6ff"), E("door", 1610, 760, .62, at=-.15, anim="drop", c="#4fbf60")]),
+ S(HOME, "You own zero doors. The one on your apartment belongs to your landlord, Gary.",
+   [you(520, 990, face="sad", pose="shrug"), E("door", 1050, 795, 1.35, num="4B"), gary(1480, 990, face="flat", pose="hips", at="your landlord", anim="right"), E("big", 1480, 250, at="Gary.", text="GARY", size=130, fill="#ff7a4f")]),
+ S(HOME, "You hate Gary. Gary shows up twice a year, fixes nothing, and raises the rent.",
+   [you(420, 990, face="angry", pose="cross"), gary(1000, 990, pose="hips"), E("calendar", 1500, 330, .95, at="twice a year", text="2x", top="GARY"), E("cross", 1000, 300, .7, at="fixes nothing"), E("chart", 1500, 760, .85, at="raises", sfx="cash")]),
+ S(("flat", dict(c="#ffd23f", rays=True)), "And you think: how hard can it be, to be Gary?",
+   [you(960, 1060, 1.75, face="sly", pose="hips"), E("bubble", 1440, 300, 1.25, at="how hard", text="How hard\ncan it be?", tail=-1)], cam="push", pad=.6),
+
+ Level(2, "The Purchase", bg="#4fbf60"),
+ S(("outdoor", {}), "You find a duplex. Two units, one roof, two hundred and twenty thousand dollars.",
+   [E("house", 1100, 880, 1.18, sad=True, sign="FOR SALE"), you(330, 1000, 1.2, face="grin", acts=[("two hundred", "panic", "shock")]), E("money", 420, 330, 1.0, at="two hundred", text="$220,000", up=False)]),
+ S(HOME, "The listing says, full of character. Character, you will learn, is a type of mold.",
+   [E("paper", 600, 540, 1.5, title="FOR SALE", body="cozy!\ncharming!\nfull of\ncharacter!", size=58), E("blob_mold", 1370, 520, 1.5, at="Character, you"), E("label", 1370, 880, at="type of mold", text="Character", size=80)]),
+ S(("flat", dict(c="#8fd3c4", dots=True)), "You put down three and a half percent. Seven thousand, seven hundred dollars. It took you four years to save.",
+   [E("jar", 560, 900, 1.8, text="4 YEARS", fillp=.95), E("money", 1300, 300, 1.2, at="Seven thousand", text="-$7,700", up=False, sfx="cash"), you(1300, 1010, 1.3, pose="sad", face="cry")], hud=6600),
+ S(("office", {}), "Then come the closing costs, which nobody in the Lamborghini mentioned. You sign your name forty-one times.",
+   [E("desk", 1000, 1000, 1.5, w=800), E("contract", 1000, 560, .85, title="SIGN HERE"), you(380, 1000, 1.3, face="tired", pose="point"), E("big", 1560, 520, at="forty-one", text="x41", size=210, fill="#ff7a4f")], hud=412),
+ S(("office", {}), "At the end, a woman named Denise hands you a key, and a granola bar. You are now a landlord.",
+   [you(600, 1000, 1.35, face="flat", acts=[("You are now", "cheer", "grin")]), E("person", 1300, 1000, 1.35, pose="shake", face="smile", shirt="#8a4fc0", fit="dress", hair="bun", hairc="#23232c", glasses=True, flip=True), E("key", 960, 480, 1.3, at="a key"), E("granola", 960, 660, 1.2, at="granola"), E("confetti", 960, 540, at="You are now", sfx="win", anim="none")]),
+ S(("room", dict(wall="#cfc3a0", floor="#8a6a48", night=True)), "You have four hundred and twelve dollars. You eat the granola bar for dinner.",
+   [you(860, 1000, 1.4, pose="sit", face="sad", holding=("granola", .5, {}), acts=[("You eat", "sitphone", "flat")]), E("chair", 830, 1000, 1.25), E("label", 1420, 500, at="for dinner", text="dinner (serves 1)", size=60)], cam="push"),
+
+ Level(3, "The Math", bg="#8a4fc0"),
+ S(("outdoor", {}), "Here's the plan. You live downstairs. Your tenant lives upstairs. Their rent is thirteen hundred and fifty dollars.",
+   [E("house", 960, 900, 1.3), E("label", 430, 780, at="You live", text="YOU", size=70), E("arrow", 520, 780, .55, at="You live"), E("label", 430, 430, at="Your tenant", text="TENANT", size=70), E("arrow", 560, 430, .4, at="Your tenant"), E("money", 1590, 470, 1.0, at="thirteen", text="+$1,350", sfx="cash")]),
+ S(("flat", dict(c="#f7e3b8", dots=True)), "Your mortgage, taxes, and insurance come to nineteen hundred and seventy. So you're not making money. You're just losing it more slowly.",
+   [E("bars", 700, 930, 1.6, items=(("$1,350", .69, "#4fbf60"), ("$1,970", 1.0, "#e5453a"))), you(1430, 1010, 1.35, face="flat", pose="read", acts=[("So you're not", "sad", "worried"), ("You're just", "shrug", "sad")]), E("label", 545, 985, text="rent in", size=50), E("label", 850, 985, text="bills out", size=50)]),
+ S(HOME, "On the internet, this is called house hacking. Your mother calls it, having a roommate with legal rights.",
+   [E("video", 560, 440, 1.15, title="HOUSE HACKING!!", out="Your mother"), E("person", 560, 700, .62, pose="cheer", out="Your mother", **GURU), you(1050, 990, 1.3, face="grin", acts=[("Your mother", "shrug", "worried")]), E("person", 1550, 990, 1.25, at="Your mother", anim="right", pose="hips", face="flat", shirt="#ef8fb0", fit="dress", hair="bun", hairc="#9a9aac", glasses=True, old=True, talk=("having", -.2))]),
+ S(HOME, "But then the first of the month arrives, and your phone buzzes. Thirteen hundred and fifty dollars. Someone paid you for existing.",
+   [E("calendar", 400, 360, 1.2, text="1", top="RENT DAY"), E("phone", 960, 620, 1.35, at="your phone", title="BANK", body="Dale sent\n$1,350", c="#4fbf60", sfx="buzz", anim="up"), E("rain", 960, 540, at="Thirteen", anim="none", sfx="cash")], hud=1762),
+ S(("flat", dict(c="#ffb02f", rays=True)), "You feel like a king. You buy the expensive cheese.",
+   [you(700, 1040, 1.65, pose="cheer", face="grin"), E("crownp", 712, 392, 1.6, at="a king", anim="drop"), E("cheese", 1370, 560, 1.7, at="expensive cheese", price="$14", sfx="ding")], hud=1748),
+ S(HOME, "On the third, the mortgage clears. You return the cheese.",
+   [E("calendar", 420, 380, 1.2, text="3", top="MORTGAGE"), you(850, 990, 1.35, pose="hold", face="cry", move=("You return", 1700, 990, 2.6), holding=("cheese", .55, {})), E("money", 1240, 330, 1.2, at="mortgage clears", text="-$1,970", up=False, sfx="sad")], hud=-208, pad=.7),
+
+ Level(4, "The Tenant", bg="#4a8f6d"),
+ S(UP, "Your tenant is named Dale. Dale seemed perfect. Good job. Good references.",
+   [dale(960, 1000, 1.5, pose="wave", face="grin"), E("label", 420, 480, at="Good job", text="Job: YES", size=70, rot=-5), E("label", 1480, 480, at="Good references", text="References: 3", size=70, rot=5)]),
+ S(("flat", dict(c="#b7d9f2", dots=True)), "The references, it turns out, were also Dale.",
+   [dale(420, 1010, 1.25, pose="phone", face="smile", glasses=True, holding=("smallphone", 1.2, {})), dale(960, 1010, 1.25, pose="phone", face="sly", hat="beanie", holding=("smallphone", 1.2, {})), dale(1500, 1010, 1.25, pose="phone", face="grin", beard=True, holding=("smallphone", 1.2, {})), E("big", 960, 250, at="also Dale", text="DALE. DALE. DALE.", size=130, anim="slam", sfx="thud")]),
+ S(HOME, "In month two, his rent is three days late. Then nine. Then Dale sends you half, with a thumbs up.",
+   [E("calendar", 380, 440, 1.3, text="+3", top="LATE", out="Then nine"), E("calendar", 380, 440, 1.3, at="Then nine", text="+9", top="LATE"), E("phone", 1000, 640, 1.4, title="DALE", body="here's half\n(thumbs up)", at="Then Dale", sfx="buzz", anim="up", size=48), you(1560, 990, 1.25, face="flat", acts=[("Then nine", "hips", "angry"), ("with a", "panic", "shock")])], hud=231),
+ S(UP, "Dale says his aunt is sick. It's the fourth aunt.",
+   [dale(620, 1000, 1.3, pose="shrug", face="worried", talk=("Dale says", "It's the")), you(1330, 1000, 1.25, pose="cross", face="flat"), E("tally", 960, 210, 1.1, at="It's the fourth", n=4)]),
+ S(("room", dict(wall="#d9c8ea", floor="#9c7a58")), "You want to be firm. You practice in the mirror. Dale, this is a business.",
+   [E("mirror", 1250, 930, 1.45), E("person", 1250, 860, 1.05, pose="point", face="angry", flip=True, **YOU), you(680, 1010, 1.45, pose="point", face="angry", talk=("Dale, this", -.2)), E("bubble", 560, 200, 1.1, at="Dale, this", text="Dale. This is\na business.")]),
+ S(UP, "Then Dale opens the door, and he's holding a baby. It is not his baby. You will never find out whose baby it is.",
+   [E("door", 1200, 850, 1.55, open=True), dale(1200, 960, 1.3, pose="hold", face="smile", holding=("baby", .95, {})), you(560, 1000, 1.35, pose="point", face="angry", acts=[("holding", "stand", "shock"), ("You will never", "shrug", "worried")]), E("big", 1560, 260, at="not his", text="???", size=190, fill="#ffd23f")]),
+ S(("stair", {}), "You say, take your time, man. And you walk back downstairs, thirteen hundred and fifty dollars poorer, and somehow, you're also carrying his recycling.",
+   [you(1500, 700, 1.3, pose="hold", face="sad", flip=True, talk=("take your", "And you walk"), move=("And you walk", 620, 990, 4.5), holding=("recycling", .8, {})), E("bubble", 1130, 260, 1.0, at="take your", out="And you walk", text="Take your\ntime, man.", tail=1), E("money", 1280, 280, 1.2, at="thirteen", text="-$1,350", up=False), E("label", 1280, 460, at="recycling", text="+ his recycling", size=60)], hud=-119),
+
+ Level(5, "The Repairs", bg="#e58f3a"),
+ S(("basement", {}), "Things begin to break. Not one at a time. They've been talking to each other.",
+   [E("heater", 600, 960, 1.35), E("fridge", 1330, 960, 1.3, broken=False), E("bubble", 760, 260, 1, at="They've been", text="Friday?", tail=-1), E("bubble", 1240, 250, 1, at="each other", text="Friday.", tail=1)]),
+ S(("basement", {}), "The water heater goes first. Eleven hundred dollars. Then the fridge. Then a raccoon moves into the attic.",
+   [E("heater", 430, 960, 1.3), E("money", 430, 300, 1.05, at="Eleven", text="-$1,100", up=False, sfx="cash"), E("fridge", 960, 960, 1.25, at="Then the fridge", anim="drop", sfx="thud"), E("raccoon", 1480, 960, 1.35, at="Then a raccoon", anim="right")], hud=-1688, sfx=[(.1, "thud")]),
+ S(("flat", dict(c="#c9a77a", dots=True)), "The raccoon pays the same rent as Dale.",
+   [E("raccoon", 560, 900, 1.9, crown=True), dale(1330, 1010, 1.4, pose="shrug", face="smile"), E("label", 560, 990, text="$0 / month", size=66), E("label", 1330, 200, at="Dale", text="$0 / month", size=66)], pad=.6),
+ S(("bath", {}), "You can't afford a plumber, so you become one. You watch a nine minute video, called, Easy Toilet Fix.",
+   [E("toilet", 560, 960, 1.3), you(1450, 1000, 1.35, face="flat", pose="stand", acts=[("so you become", "up", "grin")], holding=("wrench", .8, {})), E("video", 760, 310, .85, at="You watch", title="EASY TOILET FIX!")]),
+ S(HOME, "Four hours later, you're wet, the toilet is in the hallway, and the man in the video is still smiling.",
+   [E("toilet", 480, 960, 1.35, rot=14), you(980, 1000, 1.35, pose="sad", face="tired", sweat=True), E("drips", 980, 400, .7, h=750, w=300), E("video", 1500, 420, .85, title="SO EASY!"), E("person", 1500, 545, .5, face="grin", pose="cheer", shirt="#4fbf60", hair="short"), E("water", 960, 1090, w=2400, h=80)], sfx=[(.1, "splash")]),
+ S(("store", {}), "You now know every employee at the hardware store. They know you too. They call you boss. They don't mean it.",
+   [E("person", 1000, 990, 1.25, pose="wave", face="smile", shirt="#c8402f", fit="apron", hair="short"), E("person", 1500, 990, 1.25, pose="cross", face="sly", shirt="#c8402f", fit="apron", hair="bun", phase=2), you(430, 1000, 1.3, face="tired", pose="hold", holding=("pipe", .3, dict(burst=False))), E("bubble", 1130, 250, 1.1, at="They call", text="Hey, boss.")], hud=-1741),
+
+ Level(6, "The Ceiling", bg="#2d6fb8"),
+ S(UP, "Which brings us back to three fourteen in the morning. Upstairs, a pipe has burst. Dale is standing in two inches of water, filming it.",
+   [E("pipe", 760, 260, 1.4), dale(1330, 1000, 1.35, pose="shake", face="grin", holding=("smallphone", 1.5, dict(c="#e5453a")), flip=True), E("water", 960, 1090, w=2400, h=190), E("label", 1560, 300, at="filming", text="LIVE - 3 viewers", fill="#ff8a80")], hud=86, cam="shake", sfx=[("a pipe has", "splash")]),
+ S(("basement", {}), "You run down to the basement, to shut off the valve. The valve comes off in your hand.",
+   [you(-120, 1000, 1.4, face="panic", pose="up", pose_from="stand", move=(.1, 800, 1000, 1.7), holding=None, out="The valve"), E("valve", 1300, 480, 1.1, out="comes off"), you(800, 1000, 1.4, at="The valve", anim="none", face="flat", pose="point", acts=[("comes off", "up", "shock")]), E("valve", 960, 330, 1.1, at="comes off", anim="none", sfx="thud"), E("drips", 1300, 480, 1, at="comes off", n=14, w=140, h=700, anim="none")]),
+ S(("basement", {}), "The emergency plumber arrives at four. His name is Rick. Rick charges two hundred and ten dollars an hour, and Rick does not hurry.",
+   [rick(-100, 1000, 1.45, face="flat", move=("His name", 1080, 1000, 6.5)), you(460, 1000, 1.3, face="panic", pose="panic"), E("toolbox", 1380, 980, 1.2, at="Rick does not"), E("money", 1400, 330, 1.2, at="two hundred", text="$210/HR", up=False)]),
+ S(("basement", {}), "Rick looks at your pipes, and makes the sound. You know the sound. It's the sound of a man buying a boat.",
+   [rick(560, 1000, 1.5, pose="hips", face="worried", talk=("makes", "You know")), E("bubble", 800, 210, 1.2, at="makes the", text="Ooooof."), E("boat", 1370, 640, 1.35, at="a man buying", name="YOUR MONEY", sfx="ding")]),
+ S(HOME, "The bill is six thousand, four hundred dollars. The insurance company sends you a very kind letter. It says no.",
+   [E("paper", 560, 540, 1.4, title="INVOICE", body="pipe .... $900\nvalve .... $140\nRick ... $5,360\n\n$6,400", size=46), E("paper", 1350, 540, 1.4, at="The insurance", title="DEAR FRIEND", body="Hope you're\nwell!\n\n\n", size=62, fill="#eaf3ff", sfx="whoosh"), E("stamp", 1350, 760, at="It says no", text="DENIED", anim="slam", sfx="thud")], hud=-6314),
+ S(("stair", {}), "You sit on the stairs. You do the math on the back of the letter. You own a two hundred thousand dollar building, and you can't afford lunch.",
+   [you(1050, 860, 1.4, pose="sitsad", face="sad", acts=[("can't afford", "sitsad", "cry")]), E("house", 560, 720, .5, at="two hundred"), E("money", 640, 330, .8, at="two hundred", text="$200,000"), E("sandwich", 560, 850, .7, at="can't afford"), E("cross", 560, 830, .6, at="lunch", sfx="sad")], cam="push", pad=.8),
+
+ Level(7, "Gary", bg="#6d7488"),
+ S(NIGHT, "So you call the only landlord you know. Gary. You expect him to laugh. He doesn't. He just asks, is it the valve?",
+   [E("flatpanel", 1440, 540, 1, at="Gary. You"), you(480, 1000, 1.4, pose="phone", face="worried", holding=("smallphone", 1.3, {})), gary(1440, 1010, 1.4, at="Gary. You", anim="right", pose="phone", face="flat", talk=("is it the", -.1), holding=("smallphone", 1.3, {})), E("bubble", 1280, 200, 1.1, at="is it the", text="Is it the valve?", tail=1)]),
+ S(("outdoor", dict(road=True, homes=True)), "Gary comes over, with a toolbox older than you.",
+   [E("car", -300, 985, 1.35, truck=True, c="#5f7f9f", move=(.1, 760, 985, 1.6)), gary(1430, 1000, 1.3, at="with a", pose="hold", face="smile", holding=("toolbox", .7, {})), E("label", 1430, 260, at="older than", text="est. 1961", size=60)]),
+ S(("basement", {}), "You ask him how he got so rich. Gary laughs so hard, he has to sit down. Rich? Kid, I've driven the same truck since nineteen ninety-eight.",
+   [you(560, 1000, 1.35, face="flat", pose="shrug", acts=[("Rich?", "stand", "shock")]), gary(1250, 1000, 1.4, face="happy", pose="hips", acts=[("he has to", "sit", "happy")], talk=[("Gary laughs", "he has to"), ("Rich?", -.2)]), E("toolbox", 1230, 1000, .9), E("bubble", 1230, 250, 1.0, at="Rich?", text="RICH?!", size=80)]),
+ S(("basement", {}), "He tells you the rule nobody puts in the videos. The rent was never your money. A big piece of it belongs to the roof, the pipes, and the month nobody pays. You just hold it for them.",
+   [gary(420, 1000, 1.4, pose="point", face="flat", talk=("The rent", -.2)), E("cash", 960, 430, 1.4, at="The rent", n=6), E("jar", 880, 960, 1.15, at="the roof", text="ROOF", fillp=.6), E("jar", 1200, 960, 1.15, at="the pipes", text="PIPES", fillp=.7), E("jar", 1520, 960, 1.15, at="the month", text="NO RENT", fillp=.8)], cam="in"),
+ S(HOME, "And suddenly you understand why Gary only showed up twice a year. He couldn't afford three.",
+   [gary(1200, 1000, 1.4, pose="wave", face="smile"), you(620, 1000, 1.35, face="flat", acts=[("He couldn't", "stand", "cry")]), E("calendar", 1640, 380, 1, text="2x", top="GARY")], cam="push", pad=.7),
+
+ Level(8, "Slightly Less Broke", bg="#2e9e5b"),
+ S(HOME, "So you change everything. Every month, money goes into the repair jar first. You screen tenants properly. You call the references. You call the references' references.",
+   [E("jar", 440, 940, 1.7, text="REPAIRS", fillp=.8), E("coin", 440, 330, 1.2, at="money goes", anim="drop", sfx="ding"), you(1000, 1000, 1.4, face="smile", pose="hips", acts=[("You call the references.", "phone", "sly")]), E("paper", 1520, 470, 1.1, at="You screen", title="CHECKLIST", body="real job?\nreal boss?\nnot Dale?", size=52)], hud=640),
+ S(UP, "You set up a payment plan with Dale. And one day, Dale does something shocking. He pays. All of it.",
+   [dale(1400, 1000, 1.4, flip=True, pose="stand", face="flat", acts=[("He pays", "hold", "grin")]), E("cash", 1130, 650, .95, at="He pays", n=7, sfx="cash"), you(560, 1000, 1.35, face="flat", acts=[("He pays", "panic", "shock")])], hud=3340),
+ S(UP, "He even returns your ladder. You didn't know he had your ladder.",
+   [E("ladder", 960, 970, 1.5), dale(1330, 1000, 1.4, pose="pointL", face="smile"), you(560, 1000, 1.35, face="smile", acts=[("You didn't", "stand", "flat")])], cam="push", pad=.6),
+ S(("outdoor", {}), "Three years pass. Rents go up a little. The loan goes down a little.",
+   [E("house", 960, 880, 1.15), E("clock", 960, 200, 1, spin=400), E("chart", 380, 420, .85, at="Rents go", up=True), E("chart", 1540, 420, .85, at="The loan", up=False)], hud=9120),
+ S(NIGHT, "You check the numbers one night, and you're finally making a profit. Forty-three dollars a month.",
+   [E("desk", 1180, 1000, 1.3), E("laptop", 1180, 745, 1.4, body="PROFIT:\n+$43"), you(560, 1000, 1.4, face="tired", acts=[("finally", "cheer", "shock")]), E("money", 1180, 200, 1.2, at="Forty-three", text="+$43", sfx="win")], hud=9163),
+ S(("flat", dict(c="#ffb02f", rays=True)), "You stare at it. It's the most beautiful number you've ever seen. You buy the expensive cheese. And this time, you keep it.",
+   [you(720, 1050, 1.65, face="cry", pose="hold", acts=[("You buy", "cheer", "grin"), ("And this", "hold", "happy")]), E("cheese", 1370, 560, 1.7, at="expensive cheese", price="$14", sfx="ding", move=("And this", 960, 760, .7))], hud=9149, pad=.6),
+ S(NIGHT, "Then your phone buzzes. It's a young guy across town. He's been watching real estate videos, and he's got one question. How hard can it be?",
+   [E("phone", 960, 600, 1.55, title="UNKNOWN", body="Hi! Saw a video\nabout duplexes.\n\nHow hard\ncan it be?", anim="up", at=.1, sfx="buzz", size=42)]),
+ S(HOME, "You look at the ceiling. You look at the raccoon. And you type back. Do you have a plumber?",
+   [E("stain", 700, 110, 1.3), E("raccoon", 1480, 960, 1.35, crown=True), you(800, 1000, 1.45, face="flat", pose="read", look=0, acts=[("And you type", "read", "sly")]), E("bubble", 1180, 300, 1.1, at="Do you have", text="Do you have\na plumber?", tail=-1, fill="#b7e4ff", sfx="ding")], cam="push", pad=1.0),
+ S(("flat", dict(c="#7b3fa0", rays=True)), "If you made it to the end without a repair bill, subscribe. Next up: your life, as a casino owner.",
+   [E("subscribe", 560, 330, 1.25, at="subscribe"), E("raccoon", 560, 960, 1.4, crown=True), E("nextup", 1380, 560, 1.25, at="Next up", title="CASINO\nOWNER")], pad=5.0, hud="off"),
+]

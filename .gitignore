@@ -3,3 +3,7 @@ video1_scenes/
 video2_scenes/
 video1_final.mp4
 video2_final.mp4
+
+# POV series: rendered output and python caches
+pov_series/out/
+__pycache__/
