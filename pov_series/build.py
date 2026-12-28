@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Usage: python3 pov_series/build.py [broke_landlord casino_owner billionaires_assistant paying_off_mortgage] [--out DIR] [--sheet]"""
+"""Usage: python3 pov_series/build.py [broke_landlord casino_owner billionaires_assistant paying_off_mortgage buy_or_rent_after_60] [--out DIR] [--sheet]"""
 import argparse, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from engine import core
@@ -7,7 +7,7 @@ ap = argparse.ArgumentParser(); ap.add_argument("videos", nargs="*"); ap.add_arg
 a = ap.parse_args()
 if __name__ == "__main__":
     os.makedirs(a.out, exist_ok=True)
-    for n in a.videos or ["broke_landlord", "casino_owner", "billionaires_assistant", "paying_off_mortgage"]:
+    for n in a.videos or ["broke_landlord", "casino_owner", "billionaires_assistant", "paying_off_mortgage", "buy_or_rent_after_60"]:
         m = "videos." + n
         if a.sheet: core.sheet(m, f"{a.out}/{n}_sheet.png")
         else:

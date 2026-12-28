@@ -1,6 +1,6 @@
 # Upload sheet
 
-Suggested order: Broke Landlord, Casino Owner, Billionaire's Assistant (each end card points to the next). The mortgage video stands alone.
+Suggested order: Broke Landlord, Casino Owner, Billionaire's Assistant (each end card points to the next). The two money explainers can go in any order after that; the buy-or-rent end card points to the mortgage video.
 
 ## POV: Your Life as a Broke Landlord
 
@@ -138,4 +138,45 @@ US rules. General education only, not financial, tax or legal advice. Rules vary
 
 ```text
 paying off mortgage, pay off mortgage early, mortgage payoff, mortgage free, what happens when you pay off your mortgage, extra mortgage payments, principal only payment, escrow refund, lien release, deed fraud, retirement planning, mortgage tax deduction, personal finance animation
+```
+
+## Buy or Rent After 60? Which Leaves You With More Money in the Long Run
+
+Length 6:14 · thumbnail `thumbnails/buy_or_rent_after_60.png` · captions `captions/buy_or_rent_after_60.srt`
+
+**Description**
+
+```text
+Barb and Rita are 65-year-old twins with $400,000 each. Barb buys. Rita rents next door and invests. Twenty years later, one of them has $175,000 more.
+
+Then we change one number, and the other twin wins. Here's how to work out which twin you are.
+
+THE ASSUMPTIONS
+$400,000 home bought in cash, or the same home for $2,000 a month. Home prices, rent and owner costs rise 3% a year. Investments earn 5%. Buying costs 2%, selling costs 8%. Property tax, insurance and repairs start at 2.5% of the price. Both twins spend the same total each year, and whoever has cheaper housing invests the difference.
+Not included: tax on investments, HOA fees, moving costs, uneven market years.
+
+SOURCES
+Home sale tax exclusion: irs.gov, Topic 701 and Publication 523
+Average property tax rate: nahb.org
+
+CHAPTERS
+0:00 Intro
+0:29 Round 1: The Rules
+0:56 Round 2: The Door Fee
+1:28 Round 3: The Rent Goes Up
+1:59 Round 4: The House Fights Back
+2:37 Round 5: Rita's Secret Weapon
+3:07 Round 6: The Final Score
+3:37 Round 7: Rita Demands a Recount
+4:24 Round 8: What the Calculator Can't See
+
+US rules. General education only, not financial, tax or legal advice. The results are examples, not predictions. Characters are fictional.
+
+#retirement #rentvsbuy #personalfinance
+```
+
+**Tags**
+
+```text
+buy or rent after 60, rent vs buy in retirement, should seniors rent or buy, renting in retirement, downsizing in retirement, retirement housing, retirement planning, price to rent ratio, sell house and rent, home sale tax exclusion, retirement money, personal finance animation
 ```

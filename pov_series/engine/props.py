@@ -533,3 +533,14 @@ def grill(d, t, **_):
     d.arc(0, -200, 120, 0, 180, 9, fill="#2b2b35"); d.r(-130, -216, 260, 22, "#9aa3b5", 6)
     for x in (-60, 10, 70): d.blob([(x - 34, -222), (x, -246), (x + 34, -222), (x, -214)], "#9c4a35", 5)
     smoke(d, t, -250)
+@prop
+def versus(d, t, year="", a=("BARB", "$0"), b=("RITA", "$0"), win=None, **_):
+    if year: d.r(-190, -270, 380, 110, INK, 20, 0); d.text(year, 0, -215, 76, "#ffd23f")
+    for i, ((n, v), c) in enumerate(((a, "#3f7fd6"), (b, "#e2577e"))):
+        x = -330 + i * 660
+        if win == i: d.r(x - 315, -145, 630, 340, "#ffd23f", 30, 0)
+        d.r(x - 290, -120, 580, 290, "#fffdf2", 22); d.r(x - 290, -120, 580, 96, c, 22); d.text(n, x, -72, 66, "#ffffff"); d.text(v, x, 74, 118, INK, maxw=530)
+@prop
+def suitcase(d, t, c="#e2577e", **_):
+    d.arc(0, -210, 44, 180, 180, 14); d.r(-130, -210, 260, 200, c, 18)
+    for x in (-70, 70): d.r(x - 12, -210, 24, 200, "#ffd23f", 2, 5)

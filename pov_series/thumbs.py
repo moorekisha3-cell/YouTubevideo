@@ -33,3 +33,8 @@ from videos import paying_off_mortgage as M
 thumb("paying_off_mortgage", ("flat", dict(c="#2e9e5b", rays=True)), [
     ("house", 1420, 1060, 1.35, {}), ("person", 560, 1200, 2.05, dict(pose="panic", face="shock", **M.YOU)),
     ("big", 560, 150, 1, dict(text="PAID OFF!", size=190, fill="#ffd23f", rot=-4)), ("stamp", 1420, 640, 2.1, dict(text="NOT YET"))])
+from videos import buy_or_rent_after_60 as R
+thumb("buy_or_rent_after_60", ("flat", dict(c="#ffb02f", rays=True)), [
+    ("house", 960, 1010, .95, {}), ("person", 340, 1200, 1.95, dict(pose="hips", face="sly", **R.BARB)), ("person", 1580, 1200, 1.95, dict(pose="shrug", face="shock", **R.RITA)),
+    ("big", 420, 150, 1, dict(text="BUY?", size=250, fill="#5aa0ff", rot=-4)), ("big", 1500, 150, 1, dict(text="RENT?", size=250, fill="#ff8fae", rot=4)),
+    ("big", 960, 960, 1, dict(text="AFTER 60", size=170))])
