@@ -63,7 +63,7 @@ SHOTS = [
  S(flat("#6c9bd2"), "So before the big payoff, keep an emergency fund. Three to six months of expenses is the usual advice. And be careful pulling the money from a traditional I R A. That withdrawal usually counts as taxable income.",
    [E("jar", 520, 900, 1.9, text="3-6 MONTHS", fillp=.85), E("paper", 1360, 520, 1.3, at="And be careful", title="TRADITIONAL IRA", body="withdraw\n$60,000", size=60), E("stamp", 1360, 790, .9, at="taxable", text="TAXABLE", anim="slam", sfx="thud")]),
  S(flat("#f7e3b8"), "And look at your rate. If your loan costs three percent, and safe savings pay four, rushing can cost you money. If your loan is at seven, paying it down is very hard to beat.",
-   [E("label", 520, 330, 1.5, at="three percent", text="loan 3%\nsavings 4%", size=70), E("big", 520, 640, at="rushing", text="SLOW DOWN", size=120, fill="#ffd23f"), E("label", 1400, 330, 1.5, at="is at seven", text="loan 7%\nsavings 4%", size=70), E("big", 1400, 640, at="paying it down", text="ATTACK", size=140, fill="#5fd06f", sfx="ding")]),
+   [P(YOU, 960, face="flat", pose="shrug", acts=[("rushing", "stand", "worried"), ("paying it down", "cheer", "grin")]), E("label", 400, 330, 1.5, at="three percent", text="loan 3%\nsavings 4%", size=70), E("big", 400, 640, at="rushing", text="SLOW DOWN", size=120, fill="#ffd23f"), E("label", 1520, 330, 1.5, at="is at seven", text="loan 7%\nsavings 4%", size=70), E("big", 1520, 640, at="paying it down", text="ATTACK", size=140, fill="#5fd06f", sfx="ding")]),
 
  Sec(5, "Your Balance Is Not the Number", "#2d6fb8"),
  S(HOME, "You're almost done. Your statement says you owe nine thousand, two hundred dollars. So you send, nine thousand, two hundred dollars. Wrong.",
