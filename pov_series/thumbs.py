@@ -38,3 +38,7 @@ thumb("buy_or_rent_after_60", ("flat", dict(c="#ffb02f", rays=True)), [
     ("house", 960, 1010, .95, {}), ("person", 340, 1200, 1.95, dict(pose="hips", face="sly", **R.BARB)), ("person", 1580, 1200, 1.95, dict(pose="shrug", face="shock", **R.RITA)),
     ("big", 420, 150, 1, dict(text="BUY?", size=250, fill="#5aa0ff", rot=-4)), ("big", 1500, 150, 1, dict(text="RENT?", size=250, fill="#ff8fae", rot=4)),
     ("big", 960, 960, 1, dict(text="AFTER 60", size=170))])
+from videos import lottery_silence as Q
+thumb("lottery_silence", ("flat", dict(c="#7b3fa0", rays=True)), [
+    ("person", 520, 1210, 2.1, dict(pose="hold", face="shock", **Q.YOU)), ("ticket", 1380, 690, 1.75, dict(rot=6)),
+    ("big", 1290, 200, 1, dict(text="TELL NO ONE", size=185, fill="#ffd23f", rot=-3)), ("big", 1400, 985, 1, dict(text="$100,000,000", size=130, fill="#5fd06f"))])

@@ -1,6 +1,6 @@
 # Upload sheet
 
-Suggested order: Broke Landlord, Casino Owner, Billionaire's Assistant (each end card points to the next). The two money explainers can go in any order after that; the buy-or-rent end card points to the mortgage video.
+Suggested order: Broke Landlord, Casino Owner, Billionaire's Assistant (each end card points to the next). The rest stand alone, but post the mortgage video before Buy or Rent, and Casino Owner before Stay Silent, because those end cards point to them.
 
 ## POV: Your Life as a Broke Landlord
 
@@ -179,4 +179,46 @@ US rules. General education only, not financial, tax or legal advice. The result
 
 ```text
 buy or rent after 60, rent vs buy in retirement, should seniors rent or buy, renting in retirement, downsizing in retirement, retirement housing, retirement planning, price to rent ratio, sell house and rent, home sale tax exclusion, retirement money, personal finance animation
+```
+
+## Stay Silent On Winning The Lottery
+
+Length 5:52 · thumbnail `thumbnails/lottery_silence.png` · captions `captions/lottery_silence.srt`
+
+**Description**
+
+```text
+It's 11:04 p.m. You just won $100 million. Your cousin Derek texts: "you up?" Derek can never know.
+
+Here are 8 rules for winning the lottery without telling anyone: how to protect the ticket, who to hire first, whether you can hide your name, what's left after tax, and what to say when everyone has an idea for your money.
+
+THE MATH
+Example only: $100M advertised jackpot, $45M cash value, 24% federal withholding, 37% top federal rate. That leaves about $28M before state tax. Cash values change with every drawing.
+
+SOURCES
+Tax and withholding: nerdwallet.com, irs.gov
+2027 gift tax exclusion ($20,000): IRS figures reported by morganlewis.com
+The 70% myth: nefe.org
+Fake winner scams: consumer.ftc.gov
+
+CHAPTERS
+0:00 Intro
+0:23 Rule 1: Tell Nobody
+0:48 Rule 2: Protect the Paper
+1:20 Rule 3: Be Extremely Boring
+1:51 Rule 4: Hire Three People
+2:21 Rule 5: Hide Your Name, If You Can
+2:58 Rule 6: Shrink the Number
+3:28 Rule 7: Prepare for the Cousins
+4:20 Rule 8: Silent, Not Lonely
+
+US rules, which vary by state and change often. Comedy and general education only, not financial, tax or legal advice. Characters are fictional. If gambling stops being fun, free and confidential help is available in the US at 1-800-GAMBLER.
+
+#lottery #money #animation
+```
+
+**Tags**
+
+```text
+stay silent lottery, what to do if you win the lottery, won the lottery, lottery winner anonymous, lottery taxes, lump sum or annuity, lottery winners go broke, powerball, mega millions, lottery advice, animated story, stick figure animation, personal finance animation
 ```

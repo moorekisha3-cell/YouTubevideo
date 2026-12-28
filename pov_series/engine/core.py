@@ -217,8 +217,8 @@ def render_frame(d, shots, idx, t, meta):
     if cur is not None and not sh.level and sh.hud != "off":
         a = prev if prev is not None else cur; q = ease(min(1, max(0, t - .3) / 1.0)); v = a + (cur - a) * q
         if abs(cur - a) < .5: v = cur
-        c = "#ffffff" if q >= 1 or cur == a else "#5fd06f" if cur > a else "#ff5a4f"
-        txt = fmt(v); w = max(300, d.tw(txt, 66) + 70, d.tw(meta["hud"], 30) + 66)
+        c = "#ffffff" if q >= 1 or cur == a else "#5fd06f" if (cur > a) != bool(meta.get("count")) else "#ff5a4f"
+        txt = f"{int(round(v)):,}" if meta.get("count") else fmt(v); w = max(300, d.tw(txt, 66) + 70, d.tw(meta["hud"], 30) + 66)
         d.r(40, 36, w, 128, INK, 24, 0); d.text(meta["hud"], 72, 68, 30, "#ffd23f", align="l"); d.text(txt, 72, 118, 66, c, align="l")
     if t < .12 and idx and sh.level: cv.drawRect(skia.Rect.MakeWH(W, H), d.fillp("#ffffff", (1 - t / .12) * .8, wob=False))
 

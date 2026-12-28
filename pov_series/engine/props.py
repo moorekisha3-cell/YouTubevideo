@@ -544,3 +544,8 @@ def versus(d, t, year="", a=("BARB", "$0"), b=("RITA", "$0"), win=None, **_):
 def suitcase(d, t, c="#e2577e", **_):
     d.arc(0, -210, 44, 180, 180, 14); d.r(-130, -210, 260, 200, c, 18)
     for x in (-70, 70): d.r(x - 12, -210, 24, 200, "#ffd23f", 2, 5)
+@prop
+def ticket(d, t, nums="7 14 23 41 58", signed=False, **_):
+    d.r(-230, -140, 460, 280, "#fff3b0", 14); d.r(-230, -140, 460, 76, "#e5453a", 14); d.text("MEGA LOTTO", 0, -102, 54)
+    for i, n in enumerate(nums.split()): d.c(-168 + i * 84, 0, 36, "#ffffff", 6); d.text(n, -168 + i * 84, 0, 34, INK)
+    d.l((-190, 100), (190, 100), w=4); d.text("sign here" if not signed else "Signed", -120 if not signed else 0, 78, 36 if not signed else 50, "#9aa3b5" if not signed else "#2d6fb8", big=False)
