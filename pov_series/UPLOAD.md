@@ -1,6 +1,6 @@
 # Upload sheet
 
-Suggested order: Broke Landlord, Casino Owner, Billionaire's Assistant (each end card points to the next).
+Suggested order: Broke Landlord, Casino Owner, Billionaire's Assistant (each end card points to the next). The mortgage video stands alone.
 
 ## POV: Your Life as a Broke Landlord
 
@@ -99,4 +99,43 @@ This is a fictional comedy story. Any resemblance to real billionaires or lobste
 
 ```text
 pov, your life as, billionaire assistant, personal assistant, billionaire lifestyle, private jet, rich boss, assistant life, animated story, stick figure animation, pov animation
+```
+
+## What They Don't Tell You About Paying Off Your Mortgage
+
+Length 6:30 · thumbnail `thumbnails/paying_off_mortgage.png` · captions `captions/paying_off_mortgage.srt`
+
+**Description**
+
+```text
+You make the last payment on your house. No confetti. No parade. And two weeks later, you get a bill.
+
+Here are 8 things people wish they knew before paying off a mortgage: the two words that can save you six figures, why your statement balance is the wrong number to send, the tax break most people don't get, and the free alert to turn on afterwards.
+
+EXAMPLE USED: $300,000 at 6.5% for 30 years. An extra $200 a month toward principal ends it about 7 years early and saves about $103,000 in interest.
+
+SOURCES
+Payoff statements and escrow refunds: consumerfinance.gov (12 CFR 1026.36(c)(3) and 1024.34)
+2026 standard deduction: irs.gov
+
+CHAPTERS
+0:00 Intro
+0:17 Secret 1: You Buy It Twice
+0:49 Secret 2: Two Words Save You a Fortune
+1:19 Secret 3: The Tax Break You Don't Have
+2:03 Secret 4: The Money Gets Stuck in the Walls
+2:55 Secret 5: Your Balance Is Not the Number
+3:33 Secret 6: The Bills Come Home
+4:15 Secret 7: The Bank Still Has a Claim
+4:51 Secret 8: Strangers Know Before Your Friends Do
+
+US rules. General education only, not financial, tax or legal advice. Rules vary by state and by loan. Characters are fictional.
+
+#mortgage #retirement #personalfinance
+```
+
+**Tags**
+
+```text
+paying off mortgage, pay off mortgage early, mortgage payoff, mortgage free, what happens when you pay off your mortgage, extra mortgage payments, principal only payment, escrow refund, lien release, deed fraud, retirement planning, mortgage tax deduction, personal finance animation
 ```

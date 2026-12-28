@@ -29,3 +29,7 @@ thumb("billionaires_assistant", ("cabin", {}), [
     ("jetseat", 1430, 1080, 2.0, {}), ("lobster", 1470, 690, 1.75, {}),
     ("person", 560, 1190, 2.0, dict(pose="shrug", face="tired", **A.YOU)),
     ("big", 1400, 140, 1, dict(text="HIS SEAT", size=190, fill="#ffd23f", rot=-3)), ("big", 420, 170, 1, dict(text="MY SEAT?", size=150, rot=-5))])
+from videos import paying_off_mortgage as M
+thumb("paying_off_mortgage", ("flat", dict(c="#2e9e5b", rays=True)), [
+    ("house", 1420, 1060, 1.35, {}), ("person", 560, 1200, 2.05, dict(pose="panic", face="shock", **M.YOU)),
+    ("big", 560, 150, 1, dict(text="PAID OFF!", size=190, fill="#ffd23f", rot=-4)), ("stamp", 1420, 640, 2.1, dict(text="NOT YET"))])

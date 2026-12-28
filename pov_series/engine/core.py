@@ -209,8 +209,8 @@ def render_frame(d, shots, idx, t, meta):
     for e in sh.els: draw_el(d, e, t)
     cv.restore()
     if sh.level:
-        n, title = sh.level; k = pop(min(1, t / .35)); k2 = pop(min(1, max(0, t - .2) / .35)); up = -190 if len(sh.els) else -60
-        with d.at(W / 2, H / 2 + up - 120, max(.001, k), rot=-4): PROPS["label"](d, t, f" LEVEL {n} ", 10) if 0 else (d.r(-210, -70, 420, 140, INK, 24, 0), d.text(f"LEVEL {n}", 0, 0, 96, "#ffd23f"))
+        n, title = sh.level; tag = f"{meta.get('chapter', 'LEVEL')} {n}"; k = pop(min(1, t / .35)); k2 = pop(min(1, max(0, t - .2) / .35)); up = -190 if len(sh.els) else -60
+        with d.at(W / 2, H / 2 + up - 120, max(.001, k), rot=-4): d.r(-(d.tw(tag, 96) / 2 + 45), -70, d.tw(tag, 96) + 90, 140, INK, 24, 0); d.text(tag, 0, 0, 96, "#ffd23f")
         with d.at(W / 2, H / 2 + up + 60, max(.001, k2)): d.text(title.upper(), 0, 0, 150, "#ffffff", out=INK, ow=30, maxw=1500)
     # money counter
     prev = next((s.hudv for s in reversed(shots[:idx]) if s.hudv is not None), None); cur = sh.hudv if sh.hudv is not None else prev
@@ -256,7 +256,7 @@ def build(mod, outdir, jobs=4):
 def chapters(v):
     out = ["0:00 Intro"]
     for s in v.SHOTS:
-        if s.level: out.append(f"{int(s.t0//60)}:{int(s.t0%60):02d} Level {s.level[0]}: {s.level[1]}")
+        if s.level: out.append(f"{int(s.t0//60)}:{int(s.t0%60):02d} {v.META.get('chapter', 'LEVEL').capitalize()} {s.level[0]}: {s.level[1]}")
     return out
 
 
