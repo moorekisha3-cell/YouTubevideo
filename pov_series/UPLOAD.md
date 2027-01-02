@@ -264,3 +264,44 @@ US rules. General education only, not financial, tax or legal advice. Most peopl
 ```text
 swing trading vs day trading, scalping vs day trading, scalper vs day trader vs swing trader, types of traders, day trading for beginners, swing trading for beginners, scalping trading explained, pattern day trader rule 2026, pdt rule removed, trading styles, stock market for beginners, trading explained animation
 ```
+
+## How To Invest In T-Bills And Get Paid Every Month (Step By Step)
+
+Length 6:01 · thumbnail `thumbnails/tbill_ladder.png` · captions `captions/tbill_ladder.srt`
+
+**Description**
+
+```text
+Every month, the U.S. government sends Barb money. She doesn't work there. She uses T-bills.
+
+How Treasury bills work, how to build a simple 3-bill ladder so one pays you about every month, where to buy them, and how much money it really takes.
+
+THE EXAMPLE
+Three $10,000 13-week bills, bought one month apart. At the December 28, 2026 auction (4.475% investment rate) each one cost about $9,890 and pays back $10,000, so about $110 a month before federal tax, on almost $30,000. The first payday comes after about three months. Rates change at every auction, so check today's rate at TreasuryDirect.gov.
+
+SOURCES
+Treasury bills: treasurydirect.gov
+Taxes: irs.gov Topic 403
+Inflation: Bureau of Labor Statistics, CPI for November 2026 (3.7% over 12 months)
+
+CHAPTERS
+0:00 Intro
+0:25 Step 1: Know What It Is
+0:52 Step 2: Learn the Trick
+1:28 Step 3: Build the Ladder
+2:08 Step 4: Open an Account
+2:40 Step 5: Place the Order
+3:14 Step 6: Do the Honest Math
+4:03 Step 7: Know What Can Go Wrong
+4:56 Step 8: Decide If It's You
+
+US rules. General education only, not financial, tax or legal advice. Rates shown are from late December 2026 and will change. Characters are fictional.
+
+#tbills #treasurybills #passiveincome
+```
+
+**Tags**
+
+```text
+how to invest in t bills, treasury bills for beginners, t bill ladder, t-bills explained, treasury bills monthly income, how to buy treasury bills, treasurydirect tutorial, treasury bills 2027, 13 week treasury bill, safe investments, passive income, t bills vs savings account
+```

@@ -54,3 +54,8 @@ thumb("three_traders", ("flat", dict(c="#2a3466", rays=True)), [
     ("person", 330, 1230, 1.9, dict(pose="panic", face="shock", **T3.ZIP)), ("person", 960, 1230, 1.9, dict(pose="cross", face="sly", **T3.DANA)), ("person", 1590, 1230, 1.9, dict(pose="hips", face="sleep", **T3.WALT)),
     ("big", 330, 130, 1, dict(text="SCALPER", size=150, fill="#ff7a70", rot=-3)), ("big", 960, 130, 1, dict(text="DAY", size=190, fill="#7db4ff")), ("big", 1590, 130, 1, dict(text="SWING", size=170, fill="#7fe08f", rot=3)),
     ("label", 330, 985, 1.5, dict(text="40 seconds", size=66)), ("label", 960, 985, 1.5, dict(text="6 hours", size=66)), ("label", 1520, 985, 1.5, dict(text="9 days", size=66))])
+from videos import tbill_ladder as TB
+thumb("tbill_ladder", ("flat", dict(c="#2e9e5b", rays=True)), [
+    ("person", 400, 1290, 2.5, dict(pose="hold", face="grin", **TB.BARB)), ("coffee", 830, 930, 1.2, {}),
+    ("big", 1290, 170, 1, dict(text="T-BILLS", size=260, fill="#ffd23f", rot=-3)), ("big", 1330, 420, 1, dict(text="PAID EVERY MONTH", size=130, rot=-3)),
+    ("tbill", 1430, 790, 1.25, dict(face="+$110", term="a month, on $30,000"))])

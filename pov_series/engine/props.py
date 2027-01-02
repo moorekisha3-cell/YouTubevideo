@@ -579,3 +579,26 @@ def rod(d, t, **_):
 @prop
 def fish(d, t, c="#ff9f3f", **_):
     with d.at(rot=math.sin(t * 14) * 12): d.p([(50, 0), (100, -34), (100, 34)], c); d.blob([(-70, 0), (-20, -34), (40, -20), (60, 0), (40, 20), (-20, 34)], c); d.c(-34, -6, 6, INK, 0)
+@prop
+def tbill(d, t, face="$10,000", price="", term="13 WEEKS", **_):
+    d.r(-300, -170, 600, 340, "#dff3dc", 14, 9); d.r(-276, -146, 552, 292, None, 8, 4); d.text("U.S. TREASURY BILL", 0, -104, 46, "#2e6b3f", maxw=500); d.text(face, 0, -4, 120, INK, maxw=500)
+    d.text(f"you pay {price}" if price else term, 0, 104, 54, "#2e6b3f", big=False)
+@prop
+def rungs(d, t, keys=((0, 0), (6, 12)), rows=3, pay="$110", **_):
+    """keys: (seconds, months elapsed) pairs, eased linearly. A year of overlapping 13-week bills, one row per bill; a tag marks each month one matures."""
+    M = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split(); w = 140; x0 = -6 * w; k = keys[-1][1]
+    for (t0, k0), (t1, k1) in zip(keys, keys[1:]):
+        if t < t1: k = k0 + (k1 - k0) * max(0, t - t0) / (t1 - t0); break
+    d.r(x0 - 30, -290, 12 * w + 60, 600, "#171a2b", 20)
+    for m, n in enumerate(M): d.text(n, x0 + (m + .5) * w, -240, 46, "#ffd23f" if m < k else "#6d7488")
+    for r, c in enumerate(("#ff7a70", "#7db4ff", "#7fe08f")[:rows]):
+        y = -130 + r * 125
+        for s in range(r, 12, 3):
+            if k > s: d.r(x0 + s * w + 6, y - 38, max(20, min(3, k - s, 12 - s) * w - 12), 76, c, 12, 6)
+        for s in range(r + 3, 12, 3):
+            if k > s + .3: d.text(pay, x0 + (s + .5) * w, 258, 58, "#5fd06f", maxw=132); d.p([(x0 + (s + .5) * w - 16, 205), (x0 + (s + .5) * w + 16, 205), (x0 + (s + .5) * w, 226)], c, 4)
+@prop
+def bus(d, t, text="13 WEEKS", c="#ffd23f", **_):
+    d.r(-300, -280, 600, 240, c, 28, 9); d.r(-276, -368 + 104, 430, 88, "#a9e2f5", 10, 6); [d.l((x, -264), (x, -176), w=6) for x in (-168, -60, 48)]; d.r(182, -256, 92, 200, "#a9e2f5", 8, 6)
+    d.text(text, -62, -110, 76, INK, maxw=420)
+    for x in (-180, 130): d.c(x, -38, 42, "#23232c"); d.c(x, -38, 17, "#c9c9d3", 4)
