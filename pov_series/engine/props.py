@@ -549,3 +549,33 @@ def ticket(d, t, nums="7 14 23 41 58", signed=False, **_):
     d.r(-230, -140, 460, 280, "#fff3b0", 14); d.r(-230, -140, 460, 76, "#e5453a", 14); d.text("MEGA LOTTO", 0, -102, 54)
     for i, n in enumerate(nums.split()): d.c(-168 + i * 84, 0, 36, "#ffffff", 6); d.text(n, -168 + i * 84, 0, 34, INK)
     d.l((-190, 100), (190, 100), w=4); d.text("sign here" if not signed else "Signed", -120 if not signed else 0, 78, 36 if not signed else 50, "#9aa3b5" if not signed else "#2d6fb8", big=False)
+@prop
+def candles(d, t, moves="", marks=(), title="BNNA", dur=2.0, w=900, h=520, lo=None, hi=None, gap=None, **_):
+    """moves: space separated closes; the scale fits them unless lo/hi are given. gap: index left empty (an overnight jump). marks: (candle index, 'BUY'/'SELL'/other text, seconds it appears)"""
+    cl = [float(x) for x in moves.split()]; n = len(cl) - 1; st = (w - 110) / n; lo = min(cl) if lo is None else lo; hi = max(cl) if hi is None else hi; Y = lambda v: h / 2 - 110 - (h - 290) * (v - lo) / (hi - lo); X = lambda i: -w / 2 + 55 + st * (i + .5)
+    d.r(-w / 2, -h / 2, w, h, "#171a2b", 18); d.text(title, -w / 2 + 30, -h / 2 + 44, 46, "#ffd23f", align="l")
+    k = min(1, t / dur) * n if dur else n
+    for i in range(n):
+        if k <= i: break
+        if i == gap: continue
+        a, b = cl[i], cl[i] + (cl[i + 1] - cl[i]) * min(1, k - i); c = "#4fbf60" if b >= a else "#e5453a"
+        d.l((X(i), Y(max(a, b)) - 16), (X(i), Y(min(a, b)) + 16), w=6, ink=c); d.r(X(i) - st * .34, Y(max(a, b)), st * .68, max(8, abs(Y(a) - Y(b))), c, 3, 0)
+    for i, txt, at in marks:
+        if t > at:
+            c = "#4fbf60" if txt == "BUY" else "#e5453a" if txt == "SELL" else "#ffd23f"; up = txt != "BUY"; y = (Y(cl[i]) + Y(cl[i + 1])) / 2 if i == gap else Y(cl[i + 1]) + (-62 if up else 72)
+            d.r(X(i) - 62, y - 28, 124, 56, c, 12, 6); d.text(txt, X(i), y, 38, "#ffffff" if c != "#ffd23f" else INK, maxw=110)
+@prop
+def trio(d, t, head="", vals=("", "", ""), names=("ZIP", "DANA", "WALT"), win=None, size=96, **_):
+    if head: w = d.tw(head, 72) + 80; d.r(-w / 2, -290, w, 110, INK, 20, 0); d.text(head, 0, -235, 72, "#ffd23f")
+    for i, c in enumerate(("#e5453a", "#3f7fd6", "#2e9e5b")):
+        x = (i - 1) * 500
+        if win == i: d.r(x - 250, -145, 500, 340, "#ffd23f", 30, 0)
+        d.r(x - 228, -122, 456, 294, "#fffdf2", 22); d.r(x - 228, -122, 456, 96, c, 22); d.text(names[i], x, -74, 62, "#ffffff", maxw=420); d.text(vals[i], x, 74, size, INK, maxw=410)
+@prop
+def banana(d, t, **_): d.p([(-110, -50), (-80, 20), (0, 60), (90, 30), (124, -30), (104, -40), (60, -6), (0, 4), (-54, -20), (-84, -62)], "#ffd23f"); d.r(-116, -74, 36, 22, "#6b4632", 4, 5)
+@prop
+def rod(d, t, **_):
+    d.l((0, 0), (190, -250), w=11, ink="#8a5a3c"); b = math.sin(t * 3) * 8; d.l((190, -250), (250, -60), (250, 60 + b), w=3); d.c(250, 70 + b, 15, "#e5453a", 5)
+@prop
+def fish(d, t, c="#ff9f3f", **_):
+    with d.at(rot=math.sin(t * 14) * 12): d.p([(50, 0), (100, -34), (100, 34)], c); d.blob([(-70, 0), (-20, -34), (40, -20), (60, 0), (40, 20), (-20, 34)], c); d.c(-34, -6, 6, INK, 0)

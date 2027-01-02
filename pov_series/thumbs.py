@@ -49,3 +49,8 @@ thumb("casino_owner_v2", ("flat", dict(c="#4a2a8f", rays=True)), [
     ("cash", 130, 1090, 1.9, dict(n=5)), ("cash", 1110, 1090, 1.9, dict(n=4)), ("cash", 620, 1120, 1.9, dict(n=2)), ("chips", 330, 1085, 2.0, dict(n=6)), ("chips", 910, 1085, 2.0, dict(n=5, c="#2d55b8")), ("chips", 1130, 850, 2.0, dict(n=3, c="#23232c")),
     ("person", 1500, 1070, 1.3, dict(pose="panic", face="cry", **C.TOM)),
     ("big", 1440, 150, 1, dict(text="YOU LOSE.", size=180, rot=-3)), ("big", 1440, 355, 1, dict(text="I GET PAID.", size=170, fill="#ffd23f", rot=-3))])
+from videos import three_traders as T3
+thumb("three_traders", ("flat", dict(c="#2a3466", rays=True)), [
+    ("person", 330, 1230, 1.9, dict(pose="panic", face="shock", **T3.ZIP)), ("person", 960, 1230, 1.9, dict(pose="cross", face="sly", **T3.DANA)), ("person", 1590, 1230, 1.9, dict(pose="hips", face="sleep", **T3.WALT)),
+    ("big", 330, 130, 1, dict(text="SCALPER", size=150, fill="#ff7a70", rot=-3)), ("big", 960, 130, 1, dict(text="DAY", size=190, fill="#7db4ff")), ("big", 1590, 130, 1, dict(text="SWING", size=170, fill="#7fe08f", rot=3)),
+    ("label", 330, 985, 1.5, dict(text="40 seconds", size=66)), ("label", 960, 985, 1.5, dict(text="6 hours", size=66)), ("label", 1520, 985, 1.5, dict(text="9 days", size=66))])

@@ -1,6 +1,6 @@
 # Upload sheet
 
-Suggested order: Broke Landlord, Casino Owner, Billionaire's Assistant (each end card points to the next). The rest stand alone, but post the mortgage video before Buy or Rent, and Casino Owner before Stay Silent, because those end cards point to them.
+Suggested order: Broke Landlord, Casino Owner, Billionaire's Assistant (each end card points to the next). The rest stand alone, but post the mortgage video before Buy or Rent, and Casino Owner before Stay Silent and the trader video, because those end cards point to them.
 
 ## POV: Your Life as a Broke Landlord
 
@@ -221,4 +221,46 @@ US rules, which vary by state and change often. Comedy and general education onl
 
 ```text
 stay silent lottery, what to do if you win the lottery, won the lottery, lottery winner anonymous, lottery taxes, lump sum or annuity, lottery winners go broke, powerball, mega millions, lottery advice, animated story, stick figure animation, personal finance animation
+```
+
+## Scalper vs Day Trader vs Swing Trader: What's the Difference?
+
+Length 6:05 · thumbnail `thumbnails/three_traders.png` · captions `captions/three_traders.srt`
+
+**Description**
+
+```text
+Three people buy the same stock at 9:30 a.m. Zip sells it in 40 seconds. Dana sells it by 4 p.m. Walt is fishing.
+
+One is a scalper, one is a day trader and one is a swing trader. Here's how each one works, what each one costs, what can ruin them, and the $25,000 day trading rule that ended in June 2026.
+
+THE EXAMPLE
+$10,000 each, 200 shares at $50, and a cost of 1 cent a share per round trip. Zip: 40 trades, $0. Dana: 3 trades, +$64. Walt: 1 trade, +$598 or -$802. Made-up numbers for a made-up company.
+
+SOURCES
+Rule change: FINRA Regulatory Notice 26-10 (effective June 4, 2026; brokers may phase in until October 2027)
+Taiwan study: Barber, Lee, Liu and Odean
+Brazil study: Chague, De-Losso and Giovannetti
+Taxes and wash sales: irs.gov Topic 409, investor.gov
+
+CHAPTERS
+0:00 Intro
+0:26 Part 1: The Only Question
+0:57 Part 2: The Scalper
+1:47 Part 3: The Day Trader
+2:26 Part 4: The Swing Trader
+3:10 Part 5: Side by Side
+3:49 Part 6: The Bill at the End
+4:14 Part 7: The Rule That Changed
+4:52 Part 8: The Honest Part
+
+US rules. General education only, not financial, tax or legal advice. Most people who day trade lose money. Characters and companies are fictional.
+
+#daytrading #swingtrading #stockmarket
+```
+
+**Tags**
+
+```text
+swing trading vs day trading, scalping vs day trading, scalper vs day trader vs swing trader, types of traders, day trading for beginners, swing trading for beginners, scalping trading explained, pattern day trader rule 2026, pdt rule removed, trading styles, stock market for beginners, trading explained animation
 ```
