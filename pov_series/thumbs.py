@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the three 1280x720 thumbnails: python3 pov_series/thumbs.py [outdir]"""
+"""Render the 1280x720 thumbnails: python3 pov_series/thumbs.py [outdir]"""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import skia
@@ -42,3 +42,10 @@ from videos import lottery_silence as Q
 thumb("lottery_silence", ("flat", dict(c="#7b3fa0", rays=True)), [
     ("person", 520, 1210, 2.1, dict(pose="hold", face="shock", **Q.YOU)), ("ticket", 1380, 690, 1.75, dict(rot=6)),
     ("big", 1290, 200, 1, dict(text="TELL NO ONE", size=185, fill="#ffd23f", rot=-3)), ("big", 1400, 985, 1, dict(text="$100,000,000", size=130, fill="#5fd06f"))])
+BOSS = {**C.YOU, "shades": True}
+thumb("casino_owner_v2", ("flat", dict(c="#4a2a8f", rays=True)), [
+    ("rain", 960, 540, 1, dict(n=12, s=1.2, seed=8)),
+    ("person", 620, 1290, 2.75, dict(pose="hips", face="grin", **BOSS)),
+    ("cash", 130, 1090, 1.9, dict(n=5)), ("cash", 1110, 1090, 1.9, dict(n=4)), ("cash", 620, 1120, 1.9, dict(n=2)), ("chips", 330, 1085, 2.0, dict(n=6)), ("chips", 910, 1085, 2.0, dict(n=5, c="#2d55b8")), ("chips", 1130, 850, 2.0, dict(n=3, c="#23232c")),
+    ("person", 1500, 1070, 1.3, dict(pose="panic", face="cry", **C.TOM)),
+    ("big", 1440, 150, 1, dict(text="YOU LOSE.", size=180, rot=-3)), ("big", 1440, 355, 1, dict(text="I GET PAID.", size=170, fill="#ffd23f", rot=-3))])
