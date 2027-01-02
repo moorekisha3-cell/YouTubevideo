@@ -20,8 +20,8 @@ d.r(-50, 655, W + 100, 600, "#4fae5b", 0, 8)
 # desktop strip, outside the phone area
 put("person", 75, 690, .50, pose="shrug", face="worried", **L.YOU)
 put("person", 205, 690, .50, pose="hips", face="sly", **C.YOU)
-put("person", 335, 690, .50, pose="hold", face="tired", **A.YOU)
-put("person", 1595, 690, .50, pose="cheer", face="grin", **T.ZIP)
+put("person", 325, 690, .50, pose="cross", face="tired", **A.YOU)
+put("person", 1605, 690, .50, pose="hips", face="grin", **T.ZIP)
 put("person", 1720, 690, .50, pose="hips", face="smile", **T.DANA)
 put("person", 1845, 690, .50, pose="wave", face="happy", **T.WALT)
 # phone area
